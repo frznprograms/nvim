@@ -6,6 +6,15 @@ return {
     "nvim-treesitter/nvim-treesitter",
     opts = { ensure_installed = { "rust", "ron" } },
   },
+  -- no inlay hints (ghost-text types); toggle per buffer with <leader>uh
+  {
+    "neovim/nvim-lspconfig",
+    opts = function(_, opts)
+      opts.inlay_hints = opts.inlay_hints or {}
+      opts.inlay_hints.exclude = opts.inlay_hints.exclude or {}
+      table.insert(opts.inlay_hints.exclude, "rust")
+    end,
+  },
   {
     "neovim/nvim-lspconfig",
     opts = {
